@@ -24,6 +24,16 @@ test('should update relatively sourced links with baseUrl', snapshotMacro, {
   }
 });
 
+test('should not prepend baseUrl to protocol-relative links', snapshotMacro, {
+  convert: htmlToText,
+  input: '<a href="//cdn.example.net/manual.pdf">Manual</a>',
+  options: {
+    selectors: [
+      { selector: 'a', options: { baseUrl: 'https://example.com' } }
+    ]
+  }
+});
+
 test('should strip mailto from email links', snapshotMacro, {
   convert: htmlToText,
   input: '<a href="mailto:foo@example.com">email me</a>'
