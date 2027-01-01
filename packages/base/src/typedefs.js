@@ -164,6 +164,7 @@
  *
  * For example, with `baseUrl = 'http://asdf.com'` and `<a href='/dir/subdir'>...</a>`
  * the link in the text will be `http://asdf.com/dir/subdir`.
+ * Protocol-relative links (starting with `//`) are not changed.
  *
  * Keep in mind that `baseUrl` should not end with a `/`.
  *

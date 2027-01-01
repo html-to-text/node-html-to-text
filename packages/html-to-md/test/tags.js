@@ -177,6 +177,28 @@ test(
 );
 
 test(
+  'link with protocol-relative href and baseUrl',
+  snapshotMacro,
+  '<a href="//cdn.example.net/manual.pdf">Manual</a>',
+  {
+    selectors: [
+      { selector: 'a', options: { baseUrl: 'https://example.com' } }
+    ]
+  }
+);
+
+test(
+  'image with protocol-relative source and baseUrl',
+  snapshotMacro,
+  '<img alt="logo" src="//cdn.example.net/logo.png">',
+  {
+    selectors: [
+      { selector: 'img', options: { baseUrl: 'https://example.com' } }
+    ]
+  }
+);
+
+test(
   'named anchor',
   snapshotMacro,
   '<a name="foo"></a>'

@@ -87,7 +87,7 @@ function pathRewrite (path, rewriter, baseUrl, metadata, elem) {
   const modifiedPath = (typeof rewriter === 'function')
     ? rewriter(path, metadata, elem)
     : path;
-  return (modifiedPath[0] === '/' && baseUrl)
+  return (modifiedPath[0] === '/' && modifiedPath[1] !== '/' && baseUrl)
     ? trimCharacterEnd(baseUrl, '/') + modifiedPath
     : modifiedPath;
 }

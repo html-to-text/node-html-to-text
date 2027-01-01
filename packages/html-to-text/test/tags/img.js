@@ -19,6 +19,16 @@ test('should update relatively sourced images with baseUrl', snapshotMacro, {
   }
 });
 
+test('should not prepend baseUrl to protocol-relative images', snapshotMacro, {
+  convert: htmlToText,
+  input: '<img alt="logo" src="//cdn.example.net/logo.png">',
+  options: {
+    selectors: [
+      { selector: 'img', options: { baseUrl: 'https://example.com' } }
+    ]
+  }
+});
+
 test('should return image link without brackets if linkBrackets is false', snapshotMacro, {
   convert: htmlToText,
   input: '<img src="test.png" alt="Awesome">',
